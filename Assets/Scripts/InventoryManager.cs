@@ -27,12 +27,10 @@ public class InventoryManager : MonoBehaviour
         heightSlid.value = actualHeight;
 
     }
-    private void Update()
+
+    public void Inventory()
     {
-        if (Input.GetButtonDown("Inventory"))
-        {
-            menu.SetActive(true);
-        }
+        menu.SetActive(true);
     }
 
 

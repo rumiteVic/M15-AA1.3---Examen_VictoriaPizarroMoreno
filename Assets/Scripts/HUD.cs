@@ -13,12 +13,6 @@ public class HUD : MonoBehaviour
         buttonExitTest.SetActive(false);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void ShowTest()
     {
         buttonExitTest.SetActive(true);

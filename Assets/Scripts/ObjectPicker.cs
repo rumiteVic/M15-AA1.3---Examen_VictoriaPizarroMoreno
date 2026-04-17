@@ -3,9 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.InputSystem;
 public class ObjectPicker : MonoBehaviour
 {
+    public InputSystem inputActions;
     public static List<PickableObject> pickObjects = new List<PickableObject>();
 
     [Header("Picking")]
@@ -48,6 +49,8 @@ public class ObjectPicker : MonoBehaviour
 
     void Start()
     {
+        inputActions = new InputSystem();
+        inputActions.Player.Enable();
         if (cam == null)
             cam = Camera.main;
     }
@@ -173,7 +176,7 @@ public class ObjectPicker : MonoBehaviour
     void StartPickup()
     {
         if (pickedObject != null || pickableObject == null || state != PICKSTATE.AVAILABLE) return;
-        if (Input.GetMouseButtonDown(0))
+        if (inputActions.Player.Fire.IsPressed())
         {
             pickedObject = pickableObject;
             pickableObject = null;
@@ -201,7 +204,8 @@ public class ObjectPicker : MonoBehaviour
     void EndPickup()
     {
         if (pickedObject == null) return;
-        if (Input.GetMouseButtonUp(0))
+
+        if (inputActions.Player.Fire.WasReleasedThisFrame())
         {
             pickedObject.rb.linearDamping = pickedRbDragLinearOriginal;
             pickedObject.rb.angularDamping = pickedRbDragAngularOriginal;

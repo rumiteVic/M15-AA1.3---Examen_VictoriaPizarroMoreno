@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class ObjectThrower : MonoBehaviour
 {
@@ -20,11 +21,17 @@ public class ObjectThrower : MonoBehaviour
     public float forceMax;
     public float forceSpeed;
     public float distance = 1;
+    public InputSystem inputActions;
+    private void Start()
+    {
+        inputActions = new InputSystem();
+        inputActions.Player.Enable();
+    }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButton(1))
+        if (inputActions.Player.Fire2.IsPressed())
         {
             force += forceSpeed * Time.deltaTime;
             forceIndicator.fillAmount = Mathf.InverseLerp(forceMin, forceMax, force);
@@ -39,7 +46,7 @@ public class ObjectThrower : MonoBehaviour
                 forceSpeed *= -1;
             }
         }
-        else if (Input.GetMouseButtonUp(1))
+        else if (inputActions.Player.Fire2.WasReleasedThisFrame())
         {
             GameObject temp = Instantiate(objects[selected].obj, transform.position + transform.forward * distance, transform.rotation);
             temp.GetComponent<Rigidbody>().AddForce(transform.forward * force, ForceMode.VelocityChange);
@@ -48,7 +55,7 @@ public class ObjectThrower : MonoBehaviour
         }
         else
         {
-            selected += (int)Input.mouseScrollDelta.y;
+            selected += (int)inputActions.Player.Scroll.ReadValue<Vector2>().y;
             if(selected >= objects.Length)
             {
                 selected = 0;
